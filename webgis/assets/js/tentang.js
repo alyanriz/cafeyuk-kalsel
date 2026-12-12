@@ -5,23 +5,24 @@
   var esc = C.escapeHtml;
   var wrap = document.getElementById('maps');
 
+  // Legenda mengikuti layout peta asli (layout_peta/): judul kelompok, urutan,
+  // simbol kotak untuk batas wilayah, dan angka kelas yang dibulatkan.
   function legendHtml(region) {
-    var pts = C.POINT_CLASSES.map(function (c) {
-      var border = region.pointStroke.stroke ? '1px solid #232323' : '0';
-      return '<li><span class="sw-dot" style="background:' + c.fill + ';border:' + border + '"></span>' + c.lo + ' – ' + c.hi + '</li>';
+    var pts = region.points.map(function (c) {
+      var border = region.pointStroke.stroke ? '1px solid ' + region.pointStroke.color : '0';
+      return '<li><span class="sw-dot" style="background:' + c.fill + ';border:' + border + '"></span>' + Math.round(c.lo) + ' - ' + Math.round(c.hi) + '</li>';
     }).join('');
+    var batas =
+      '<li><span class="sw-box" style="border:1.5px solid ' + region.kota.color + '"></span>Batas Kota/Kabupaten</li>' +
+      '<li><span class="sw-box" style="border:1.5px dashed ' + region.kec.color + '"></span>Batas Kecamatan</li>';
     var dens = region.density.map(function (d) {
-      return '<li><span class="sw-poly" style="background:' + d[2] + '"></span>' + d[0] + ' – ' + d[1] + '</li>';
+      return '<li><span class="sw-poly" style="background:' + d[2] + '"></span>' + Math.round(d[0]) + ' - ' + Math.round(d[1]) + '</li>';
     }).join('');
     return '<div class="box legend">' +
       '<h3>' + esc(region.name) + '</h3>' +
-      '<p class="sub">' + esc(region.area) + '</p>' +
-      '<div class="legend-group"><span class="label">Jumlah Reviewers</span><ul class="legend-list">' + pts + '</ul></div>' +
-      '<div class="legend-group"><span class="label">Batas wilayah</span><ul class="legend-list">' +
-        '<li><span class="sw-line" style="border-top:' + region.kota.weight + 'px solid ' + region.kota.color + '"></span>Batas kota/kabupaten</li>' +
-        '<li><span class="sw-line" style="border-top:2px dashed ' + region.kec.color + '"></span>Batas kecamatan</li>' +
-      '</ul></div>' +
-      '<div class="legend-group"><span class="label">Kepadatan Cafe per-Kelurahan</span><ul class="legend-list' + (region.density.length > 6 ? ' cols' : '') + '">' + dens + '</ul></div>' +
+      '<p class="sub">Bagian ' + esc(region.area) + '</p>' +
+      '<div class="legend-group"><span class="label">Cafe berdasarkan jumlah reviewers</span><ul class="legend-list">' + pts + batas + '</ul></div>' +
+      '<div class="legend-group"><span class="label">Kepadatan Cafe per Kelurahan</span><ul class="legend-list">' + dens + '</ul></div>' +
       '</div>';
   }
 
@@ -50,7 +51,7 @@
           interactive: false,
           pointToLayer: function (f, latlng) {
             var o = { renderer: renderer, radius: 3.2, fill: true, fillOpacity: 1, opacity: 1, interactive: false,
-              fillColor: C.pointFill(f.properties.review_count), stroke: region.pointStroke.stroke };
+              fillColor: C.pointFill(f.properties.review_count, region), stroke: region.pointStroke.stroke };
             if (o.stroke) { o.color = region.pointStroke.color; o.weight = region.pointStroke.weight; }
             return L.circleMarker(latlng, o);
           }

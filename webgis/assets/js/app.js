@@ -76,7 +76,7 @@
       };
       var base = {
         renderer: cafeRenderer, pane: 'cafes', radius: radiusFor(map.getZoom()),
-        fill: true, fillColor: C.pointFill(p.review_count), fillOpacity: 1, opacity: 1
+        fill: true, fillColor: C.pointFill(p.review_count, region), fillOpacity: 1, opacity: 1
       };
       var st = region.pointStroke;
       base.stroke = st.stroke; if (st.stroke) { base.color = st.color; base.weight = st.weight; }

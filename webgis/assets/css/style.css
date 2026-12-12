@@ -283,8 +283,10 @@ button, input, select { font: inherit; color: inherit; }
 .legend-list li { display: flex; align-items: center; gap: 10px; }
 .legend-list.cols { grid-template-columns: 1fr 1fr; column-gap: 12px; }
 .sw-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid #232323; flex: none; }
+.legend-list .sw-dot { margin: 0 6px; } /* rata tengah dengan simbol kotak (26px) */
 .sw-poly { width: 26px; height: 16px; border: 1px dashed rgba(122,76,43,.76); flex: none; }
 .sw-line { width: 26px; height: 0; flex: none; }
+.sw-box { width: 26px; height: 16px; background: transparent; box-sizing: border-box; flex: none; }
 
 .devs-section { padding-top: 16px; padding-bottom: 40px; }
 .devs-section .eyebrow { margin-bottom: 4px; }

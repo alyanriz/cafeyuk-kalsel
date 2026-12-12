@@ -34,14 +34,14 @@
         <script src="js/labelgun.min.js"></script>
         <script src="js/labels.js"></script>
         <script src="js/leaflet.photon.js"></script>
-        <script src="data/kepadatan_cafe_0.js"></script>
-        <script src="data/batas_kecamatan_1.js"></script>
-        <script src="data/batas_kota_2.js"></script>
-        <script src="data/peta1_3.js"></script>
+        <script src="data/KepadatanCafeperKelurahan_0.js"></script>
+        <script src="data/BatasKecamatan_1.js"></script>
+        <script src="data/BatasKotaKabupaten_2.js"></script>
+        <script src="data/Cafeberdasarkanjumlahreviewers_3.js"></script>
         <script>
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
-        }).fitBounds([[-3.7285623191551713,114.32808469082649],[-2.8112763218735313,115.83902721779017]]);
+        }).fitBounds([[-3.723750800852938,114.39050458527915],[-2.8511154356512094,115.8279228285459]]);
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
@@ -123,7 +123,7 @@
         var bounds_group = new L.featureGroup([]);
         function setBounds() {
         }
-        function pop_kepadatan_cafe_0(feature, layer) {
+        function pop_KepadatanCafeperKelurahan_0(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -181,10 +181,10 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_kepadatan_cafe_0_0(feature) {
-            if (feature.properties['NUMPOINTS'] >= 0.000000 && feature.properties['NUMPOINTS'] <= 5.000000 ) {
+        function style_KepadatanCafeperKelurahan_0_0(feature) {
+            if (feature.properties['NUMPOINTS'] >= 0.000000 && feature.properties['NUMPOINTS'] <= 9.200000 ) {
                 return {
-                pane: 'pane_kepadatan_cafe_0',
+                pane: 'pane_KepadatanCafeperKelurahan_0',
                 opacity: 1,
                 color: 'rgba(122,76,43,0.7568627450980392)',
                 dashArray: '2.0,1.0',
@@ -197,9 +197,9 @@
                 interactive: true,
             }
             }
-            if (feature.properties['NUMPOINTS'] >= 5.000000 && feature.properties['NUMPOINTS'] <= 10.000000 ) {
+            if (feature.properties['NUMPOINTS'] >= 9.200000 && feature.properties['NUMPOINTS'] <= 18.400000 ) {
                 return {
-                pane: 'pane_kepadatan_cafe_0',
+                pane: 'pane_KepadatanCafeperKelurahan_0',
                 opacity: 1,
                 color: 'rgba(122,76,43,0.7568627450980392)',
                 dashArray: '2.0,1.0',
@@ -208,13 +208,13 @@
                 weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(223,209,199,1.0)',
+                fillColor: 'rgba(207,188,175,1.0)',
                 interactive: true,
             }
             }
-            if (feature.properties['NUMPOINTS'] >= 10.000000 && feature.properties['NUMPOINTS'] <= 15.000000 ) {
+            if (feature.properties['NUMPOINTS'] >= 18.400000 && feature.properties['NUMPOINTS'] <= 27.600000 ) {
                 return {
-                pane: 'pane_kepadatan_cafe_0',
+                pane: 'pane_KepadatanCafeperKelurahan_0',
                 opacity: 1,
                 color: 'rgba(122,76,43,0.7568627450980392)',
                 dashArray: '2.0,1.0',
@@ -223,13 +223,13 @@
                 weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(211,192,180,1.0)',
+                fillColor: 'rgba(179,151,131,1.0)',
                 interactive: true,
             }
             }
-            if (feature.properties['NUMPOINTS'] >= 15.000000 && feature.properties['NUMPOINTS'] <= 20.000000 ) {
+            if (feature.properties['NUMPOINTS'] >= 27.600000 && feature.properties['NUMPOINTS'] <= 36.800000 ) {
                 return {
-                pane: 'pane_kepadatan_cafe_0',
+                pane: 'pane_KepadatanCafeperKelurahan_0',
                 opacity: 1,
                 color: 'rgba(122,76,43,0.7568627450980392)',
                 dashArray: '2.0,1.0',
@@ -238,88 +238,13 @@
                 weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(198,176,160,1.0)',
+                fillColor: 'rgba(150,113,87,1.0)',
                 interactive: true,
             }
             }
-            if (feature.properties['NUMPOINTS'] >= 20.000000 && feature.properties['NUMPOINTS'] <= 25.000000 ) {
+            if (feature.properties['NUMPOINTS'] >= 36.800000 && feature.properties['NUMPOINTS'] <= 46.000000 ) {
                 return {
-                pane: 'pane_kepadatan_cafe_0',
-                opacity: 1,
-                color: 'rgba(122,76,43,0.7568627450980392)',
-                dashArray: '2.0,1.0',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(185,159,141,1.0)',
-                interactive: true,
-            }
-            }
-            if (feature.properties['NUMPOINTS'] >= 25.000000 && feature.properties['NUMPOINTS'] <= 30.000000 ) {
-                return {
-                pane: 'pane_kepadatan_cafe_0',
-                opacity: 1,
-                color: 'rgba(122,76,43,0.7568627450980392)',
-                dashArray: '2.0,1.0',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(173,142,121,1.0)',
-                interactive: true,
-            }
-            }
-            if (feature.properties['NUMPOINTS'] >= 30.000000 && feature.properties['NUMPOINTS'] <= 35.000000 ) {
-                return {
-                pane: 'pane_kepadatan_cafe_0',
-                opacity: 1,
-                color: 'rgba(122,76,43,0.7568627450980392)',
-                dashArray: '2.0,1.0',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(160,126,101,1.0)',
-                interactive: true,
-            }
-            }
-            if (feature.properties['NUMPOINTS'] >= 35.000000 && feature.properties['NUMPOINTS'] <= 40.000000 ) {
-                return {
-                pane: 'pane_kepadatan_cafe_0',
-                opacity: 1,
-                color: 'rgba(122,76,43,0.7568627450980392)',
-                dashArray: '2.0,1.0',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(147,109,82,1.0)',
-                interactive: true,
-            }
-            }
-            if (feature.properties['NUMPOINTS'] >= 40.000000 && feature.properties['NUMPOINTS'] <= 45.000000 ) {
-                return {
-                pane: 'pane_kepadatan_cafe_0',
-                opacity: 1,
-                color: 'rgba(122,76,43,0.7568627450980392)',
-                dashArray: '2.0,1.0',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(135,92,62,1.0)',
-                interactive: true,
-            }
-            }
-            if (feature.properties['NUMPOINTS'] >= 45.000000 && feature.properties['NUMPOINTS'] <= 46.000000 ) {
-                return {
-                pane: 'pane_kepadatan_cafe_0',
+                pane: 'pane_KepadatanCafeperKelurahan_0',
                 opacity: 1,
                 color: 'rgba(122,76,43,0.7568627450980392)',
                 dashArray: '2.0,1.0',
@@ -333,22 +258,25 @@
             }
             }
         }
-        map.createPane('pane_kepadatan_cafe_0');
-        map.getPane('pane_kepadatan_cafe_0').style.zIndex = 400;
-        map.getPane('pane_kepadatan_cafe_0').style['mix-blend-mode'] = 'normal';
-        var layer_kepadatan_cafe_0 = new L.geoJson(json_kepadatan_cafe_0, {
+        map.createPane('pane_KepadatanCafeperKelurahan_0');
+        map.getPane('pane_KepadatanCafeperKelurahan_0').style.zIndex = 400;
+        map.getPane('pane_KepadatanCafeperKelurahan_0').style['mix-blend-mode'] = 'normal';
+        var layer_KepadatanCafeperKelurahan_0 = new L.geoJson(json_KepadatanCafeperKelurahan_0, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_kepadatan_cafe_0',
-            layerName: 'layer_kepadatan_cafe_0',
-            pane: 'pane_kepadatan_cafe_0',
-            onEachFeature: pop_kepadatan_cafe_0,
-            style: style_kepadatan_cafe_0_0,
+            dataVar: 'json_KepadatanCafeperKelurahan_0',
+            layerName: 'layer_KepadatanCafeperKelurahan_0',
+            pane: 'pane_KepadatanCafeperKelurahan_0',
+            onEachFeature: pop_KepadatanCafeperKelurahan_0,
+            style: style_KepadatanCafeperKelurahan_0_0,
         });
-        bounds_group.addLayer(layer_kepadatan_cafe_0);
-        map.addLayer(layer_kepadatan_cafe_0);
-        function pop_batas_kecamatan_1(feature, layer) {
+        bounds_group.addLayer(layer_KepadatanCafeperKelurahan_0);
+        map.addLayer(layer_KepadatanCafeperKelurahan_0);
+        function pop_BatasKecamatan_1(feature, layer) {
             var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['GID_3'] !== null ? autolinker.link(String(feature.properties['GID_3']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
@@ -405,9 +333,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_batas_kecamatan_1_0() {
+        function style_BatasKecamatan_1_0() {
             return {
-                pane: 'pane_batas_kecamatan_1',
+                pane: 'pane_BatasKecamatan_1',
                 opacity: 1,
                 color: 'rgba(108,67,247,1.0)',
                 dashArray: '5.0,1.0',
@@ -418,22 +346,25 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_batas_kecamatan_1');
-        map.getPane('pane_batas_kecamatan_1').style.zIndex = 401;
-        map.getPane('pane_batas_kecamatan_1').style['mix-blend-mode'] = 'normal';
-        var layer_batas_kecamatan_1 = new L.geoJson(json_batas_kecamatan_1, {
+        map.createPane('pane_BatasKecamatan_1');
+        map.getPane('pane_BatasKecamatan_1').style.zIndex = 401;
+        map.getPane('pane_BatasKecamatan_1').style['mix-blend-mode'] = 'normal';
+        var layer_BatasKecamatan_1 = new L.geoJson(json_BatasKecamatan_1, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_batas_kecamatan_1',
-            layerName: 'layer_batas_kecamatan_1',
-            pane: 'pane_batas_kecamatan_1',
-            onEachFeature: pop_batas_kecamatan_1,
-            style: style_batas_kecamatan_1_0,
+            dataVar: 'json_BatasKecamatan_1',
+            layerName: 'layer_BatasKecamatan_1',
+            pane: 'pane_BatasKecamatan_1',
+            onEachFeature: pop_BatasKecamatan_1,
+            style: style_BatasKecamatan_1_0,
         });
-        bounds_group.addLayer(layer_batas_kecamatan_1);
-        map.addLayer(layer_batas_kecamatan_1);
-        function pop_batas_kota_2(feature, layer) {
+        bounds_group.addLayer(layer_BatasKecamatan_1);
+        map.addLayer(layer_BatasKecamatan_1);
+        function pop_BatasKotaKabupaten_2(feature, layer) {
             var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['GID_2'] !== null ? autolinker.link(String(feature.properties['GID_2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
@@ -481,9 +412,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_batas_kota_2_0() {
+        function style_BatasKotaKabupaten_2_0() {
             return {
-                pane: 'pane_batas_kota_2',
+                pane: 'pane_BatasKotaKabupaten_2',
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
                 dashArray: '',
@@ -494,21 +425,21 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_batas_kota_2');
-        map.getPane('pane_batas_kota_2').style.zIndex = 402;
-        map.getPane('pane_batas_kota_2').style['mix-blend-mode'] = 'normal';
-        var layer_batas_kota_2 = new L.geoJson(json_batas_kota_2, {
+        map.createPane('pane_BatasKotaKabupaten_2');
+        map.getPane('pane_BatasKotaKabupaten_2').style.zIndex = 402;
+        map.getPane('pane_BatasKotaKabupaten_2').style['mix-blend-mode'] = 'normal';
+        var layer_BatasKotaKabupaten_2 = new L.geoJson(json_BatasKotaKabupaten_2, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_batas_kota_2',
-            layerName: 'layer_batas_kota_2',
-            pane: 'pane_batas_kota_2',
-            onEachFeature: pop_batas_kota_2,
-            style: style_batas_kota_2_0,
+            dataVar: 'json_BatasKotaKabupaten_2',
+            layerName: 'layer_BatasKotaKabupaten_2',
+            pane: 'pane_BatasKotaKabupaten_2',
+            onEachFeature: pop_BatasKotaKabupaten_2,
+            style: style_BatasKotaKabupaten_2_0,
         });
-        bounds_group.addLayer(layer_batas_kota_2);
-        map.addLayer(layer_batas_kota_2);
-        function pop_peta1_3(feature, layer) {
+        bounds_group.addLayer(layer_BatasKotaKabupaten_2);
+        map.addLayer(layer_BatasKotaKabupaten_2);
+        function pop_Cafeberdasarkanjumlahreviewers_3(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['place_id'] !== null ? autolinker.link(String(feature.properties['place_id']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -585,131 +516,118 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_peta1_3_0(feature) {
-            if (feature.properties['review_count'] >= 0.000000 && feature.properties['review_count'] <= 92.000000 ) {
+        function style_Cafeberdasarkanjumlahreviewers_3_0(feature) {
+            if (feature.properties['review_count'] >= 0.000000 && feature.properties['review_count'] <= 173.000000 ) {
                 return {
-                pane: 'pane_peta1_3',
+                pane: 'pane_Cafeberdasarkanjumlahreviewers_3',
                 radius: 3.2,
                 opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
+                color: 'rgba(11,11,11,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
                 weight: 1,
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(209,224,199,1.0)',
+                fillColor: 'rgba(116,196,118,1.0)',
                 interactive: true,
             }
             }
-            if (feature.properties['review_count'] >= 92.000000 && feature.properties['review_count'] <= 269.000000 ) {
+            if (feature.properties['review_count'] >= 173.000000 && feature.properties['review_count'] <= 395.000000 ) {
                 return {
-                pane: 'pane_peta1_3',
+                pane: 'pane_Cafeberdasarkanjumlahreviewers_3',
                 radius: 3.2,
                 opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
+                color: 'rgba(11,11,11,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
                 weight: 1,
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(182,224,156,1.0)',
+                fillColor: 'rgba(87,164,95,1.0)',
                 interactive: true,
             }
             }
-            if (feature.properties['review_count'] >= 269.000000 && feature.properties['review_count'] <= 635.000000 ) {
+            if (feature.properties['review_count'] >= 395.000000 && feature.properties['review_count'] <= 806.000000 ) {
                 return {
-                pane: 'pane_peta1_3',
+                pane: 'pane_Cafeberdasarkanjumlahreviewers_3',
                 radius: 3.2,
                 opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
+                color: 'rgba(11,11,11,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
                 weight: 1,
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(156,224,113,1.0)',
+                fillColor: 'rgba(58,132,73,1.0)',
                 interactive: true,
             }
             }
-            if (feature.properties['review_count'] >= 635.000000 && feature.properties['review_count'] <= 1445.000000 ) {
+            if (feature.properties['review_count'] >= 806.000000 && feature.properties['review_count'] <= 1189.000000 ) {
                 return {
-                pane: 'pane_peta1_3',
+                pane: 'pane_Cafeberdasarkanjumlahreviewers_3',
                 radius: 3.2,
                 opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
+                color: 'rgba(11,11,11,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
                 weight: 1,
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(130,224,70,1.0)',
+                fillColor: 'rgba(29,100,50,1.0)',
                 interactive: true,
             }
             }
-            if (feature.properties['review_count'] >= 1445.000000 && feature.properties['review_count'] <= 2193.000000 ) {
+            if (feature.properties['review_count'] >= 1189.000000 && feature.properties['review_count'] <= 2193.000000 ) {
                 return {
-                pane: 'pane_peta1_3',
+                pane: 'pane_Cafeberdasarkanjumlahreviewers_3',
                 radius: 3.2,
                 opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
+                color: 'rgba(11,11,11,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
                 weight: 1,
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(103,224,27,1.0)',
+                fillColor: 'rgba(0,68,27,1.0)',
                 interactive: true,
             }
             }
         }
-        map.createPane('pane_peta1_3');
-        map.getPane('pane_peta1_3').style.zIndex = 403;
-        map.getPane('pane_peta1_3').style['mix-blend-mode'] = 'normal';
-        var layer_peta1_3 = new L.geoJson(json_peta1_3, {
+        map.createPane('pane_Cafeberdasarkanjumlahreviewers_3');
+        map.getPane('pane_Cafeberdasarkanjumlahreviewers_3').style.zIndex = 403;
+        map.getPane('pane_Cafeberdasarkanjumlahreviewers_3').style['mix-blend-mode'] = 'normal';
+        var layer_Cafeberdasarkanjumlahreviewers_3 = new L.geoJson(json_Cafeberdasarkanjumlahreviewers_3, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_peta1_3',
-            layerName: 'layer_peta1_3',
-            pane: 'pane_peta1_3',
-            onEachFeature: pop_peta1_3,
+            dataVar: 'json_Cafeberdasarkanjumlahreviewers_3',
+            layerName: 'layer_Cafeberdasarkanjumlahreviewers_3',
+            pane: 'pane_Cafeberdasarkanjumlahreviewers_3',
+            onEachFeature: pop_Cafeberdasarkanjumlahreviewers_3,
             pointToLayer: function (feature, latlng) {
                 var context = {
                     feature: feature,
                     variables: {}
                 };
-                return L.circleMarker(latlng, style_peta1_3_0(feature));
+                return L.circleMarker(latlng, style_Cafeberdasarkanjumlahreviewers_3_0(feature));
             },
         });
-        bounds_group.addLayer(layer_peta1_3);
-        map.addLayer(layer_peta1_3);
+        bounds_group.addLayer(layer_Cafeberdasarkanjumlahreviewers_3);
+        map.addLayer(layer_Cafeberdasarkanjumlahreviewers_3);
         setBounds();
-        var i = 0;
-        layer_batas_kota_2.eachLayer(function(layer) {
-            var context = {
-                feature: layer.feature,
-                variables: {}
-            };
-            layer.bindTooltip((layer.feature.properties['NAME_2'] !== null?String('<div style="color: #323232; font-size: 10pt; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NAME_2']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_batas_kota_2'});
-            labels.push(layer);
-            totalMarkers += 1;
-              layer.added = true;
-              addLabel(layer, i);
-              i++;
-        });
-        resetLabels([layer_batas_kota_2]);
+        resetLabels([layer_BatasKotaKabupaten_2]);
         map.on("zoomend", function(){
-            resetLabels([layer_batas_kota_2]);
+            resetLabels([layer_BatasKotaKabupaten_2]);
         });
         map.on("layeradd", function(){
-            resetLabels([layer_batas_kota_2]);
+            resetLabels([layer_BatasKotaKabupaten_2]);
         });
         map.on("layerremove", function(){
-            resetLabels([layer_batas_kota_2]);
+            resetLabels([layer_BatasKotaKabupaten_2]);
         });
         </script>
         <script src="./custom_code/custom.js"></script>

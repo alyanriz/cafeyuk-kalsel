@@ -3,79 +3,72 @@
 (function () {
   'use strict';
 
-  // Kelas titik cafe (review_count) — sama di peta 1, 2, 3
-  var POINT_CLASSES = [
-    { lo: 0, hi: 92, fill: 'rgba(209,224,199,1.0)' },
-    { lo: 92, hi: 269, fill: 'rgba(182,224,156,1.0)' },
-    { lo: 269, hi: 635, fill: 'rgba(156,224,113,1.0)' },
-    { lo: 635, hi: 1445, fill: 'rgba(130,224,70,1.0)' },
-    { lo: 1445, hi: 2193, fill: 'rgba(103,224,27,1.0)' }
+  // Warna kelas titik cafe (review_count) — sama di peta 1, 2, 3;
+  // batas kelasnya berbeda per peta (lihat REGIONS[..].points)
+  var POINT_FILLS = [
+    'rgba(116,196,118,1.0)', 'rgba(87,164,95,1.0)', 'rgba(58,132,73,1.0)',
+    'rgba(29,100,50,1.0)', 'rgba(0,68,27,1.0)'
   ];
+  function pointClasses(breaks) {
+    return POINT_FILLS.map(function (fill, i) { return { lo: breaks[i], hi: breaks[i + 1], fill: fill }; });
+  }
+
+  // Warna kelas kepadatan — sama di peta 1, 2, 3; batasnya berbeda per peta
+  var DENSITY_FILLS = [
+    'rgba(236,226,219,1.0)', 'rgba(207,188,175,1.0)', 'rgba(179,151,131,1.0)',
+    'rgba(150,113,87,1.0)', 'rgba(122,76,43,1.0)'
+  ];
+  function densityClasses(breaks) {
+    return DENSITY_FILLS.map(function (fill, i) { return [breaks[i], breaks[i + 1], fill]; });
+  }
 
   var DENSITY_STROKE = 'rgba(122,76,43,0.7568627450980392)';
+
+  // Nama layer & file sama di ketiga ekspor; hanya foldernya yang berbeda
+  function exportFiles(dir) {
+    return {
+      density: [dir + '/data/KepadatanCafeperKelurahan_0.js', 'json_KepadatanCafeperKelurahan_0'],
+      kec: [dir + '/data/BatasKecamatan_1.js', 'json_BatasKecamatan_1'],
+      kota: [dir + '/data/BatasKotaKabupaten_2.js', 'json_BatasKotaKabupaten_2'],
+      points: [dir + '/data/Cafeberdasarkanjumlahreviewers_3.js', 'json_Cafeberdasarkanjumlahreviewers_3']
+    };
+  }
 
   var REGIONS = {
     peta1: {
       id: 'peta1',
       name: 'Peta 1',
       area: 'Kota Banjarmasin, Kota Banjarbaru, dan Kabupaten Banjar',
-      files: {
-        density: ['peta_1/data/kepadatan_cafe_0.js', 'json_kepadatan_cafe_0'],
-        kec: ['peta_1/data/batas_kecamatan_1.js', 'json_batas_kecamatan_1'],
-        kota: ['peta_1/data/batas_kota_2.js', 'json_batas_kota_2'],
-        points: ['peta_1/data/peta1_3.js', 'json_peta1_3']
-      },
-      density: [
-        [0, 5, 'rgba(236,226,219,1.0)'], [5, 10, 'rgba(223,209,199,1.0)'],
-        [10, 15, 'rgba(211,192,180,1.0)'], [15, 20, 'rgba(198,176,160,1.0)'],
-        [20, 25, 'rgba(185,159,141,1.0)'], [25, 30, 'rgba(173,142,121,1.0)'],
-        [30, 35, 'rgba(160,126,101,1.0)'], [35, 40, 'rgba(147,109,82,1.0)'],
-        [40, 45, 'rgba(135,92,62,1.0)'], [45, 46, 'rgba(122,76,43,1.0)']
-      ],
+      files: exportFiles('peta_1'),
+      density: densityClasses([0, 9.2, 18.4, 27.6, 36.8, 46]),
+      points: pointClasses([0, 173, 395, 806, 1189, 2193]),
       densityLine: { weight: 1.0, dashArray: '2.0,1.0' },
       kec: { color: 'rgba(108,67,247,1.0)', weight: 1.0, dashArray: '5.0,1.0' },
       kota: { color: 'rgba(35,35,35,1.0)', weight: 2.0 },
-      pointStroke: { stroke: true, color: 'rgba(35,35,35,1.0)', weight: 1 }
+      pointStroke: { stroke: true, color: 'rgba(11,11,11,1.0)', weight: 1 }
     },
     peta2: {
       id: 'peta2',
       name: 'Peta 2',
-      area: 'Kabupaten Barito Kuala, Hulu Sungai Selatan, Hulu Sungai Tengah, Hulu Sungai Utara, dan Tapin',
-      files: {
-        density: ['peta_2/layers/count_0.js', 'json_count_0'],
-        kec: ['peta_2/layers/batas_kecamatan_1.js', 'json_batas_kecamatan_1'],
-        kota: ['peta_2/layers/batas_kota_2.js', 'json_batas_kota_2'],
-        points: ['peta_2/layers/peta2_3.js', 'json_peta2_3']
-      },
-      density: [
-        [0, 5, 'rgba(236,226,219,1.0)'], [5, 10, 'rgba(213,196,184,1.0)'],
-        [10, 15, 'rgba(190,166,148,1.0)'], [15, 20, 'rgba(168,136,113,1.0)'],
-        [20, 25, 'rgba(145,106,78,1.0)'], [25, 30, 'rgba(122,76,43,1.0)']
-      ],
-      densityLine: { weight: 0.76, dashArray: '1.52,0.76' },
-      kec: { color: 'rgba(108,67,247,1.0)', weight: 1.14, dashArray: '5.7,1.14' },
-      kota: { color: 'rgba(35,35,35,1.0)', weight: 1.52 },
-      pointStroke: { stroke: true, color: 'rgba(35,35,35,1.0)', weight: 1 }
+      area: 'Kabupaten Hulu Sungai Utara, Kabupaten Hulu Sungai Tengah, Kabupaten Hulu Sungai Selatan, Kabupaten Tapin, dan Kabupaten Barito Kuala',
+      files: exportFiles('peta_2'),
+      density: densityClasses([0, 6, 12, 18, 24, 30]),
+      points: pointClasses([0, 85, 269, 754, 1445, 2064]),
+      densityLine: { weight: 1.0, dashArray: '2.0,1.0' },
+      kec: { color: 'rgba(108,67,247,1.0)', weight: 1.0, dashArray: '5.0,1.0' },
+      kota: { color: 'rgba(35,35,35,1.0)', weight: 2.0 },
+      pointStroke: { stroke: true, color: 'rgba(11,11,11,1.0)', weight: 1 }
     },
     peta3: {
       id: 'peta3',
       name: 'Peta 3',
-      area: 'Kabupaten Balangan, Kotabaru, Tabalong, Tanah Bumbu, dan Tanah Laut',
-      files: {
-        density: ['peta_3/layers/count_0.js', 'json_count_0'],
-        kec: ['peta_3/layers/batas_kecamatan_1.js', 'json_batas_kecamatan_1'],
-        kota: ['peta_3/layers/batas_kota_2.js', 'json_batas_kota_2'],
-        points: ['peta_3/layers/peta3_3.js', 'json_peta3_3']
-      },
-      density: [
-        [0, 5, 'rgba(236,226,219,1.0)'], [5, 10, 'rgba(220,204,194,1.0)'],
-        [10, 15, 'rgba(203,183,169,1.0)'], [15, 20, 'rgba(187,161,143,1.0)'],
-        [20, 25, 'rgba(171,140,118,1.0)'], [25, 30, 'rgba(154,119,93,1.0)'],
-        [30, 35, 'rgba(138,97,68,1.0)'], [35, 36, 'rgba(122,76,43,1.0)']
-      ],
-      densityLine: { weight: 0.76, dashArray: '1.52,0.76' },
-      kec: { color: 'rgba(108,67,247,1.0)', weight: 1.14, dashArray: '5.7,1.14' },
-      kota: { color: 'rgba(35,35,35,1.0)', weight: 1.52 },
+      area: 'Kabupaten Tabalong, Kabupaten Balangan, Kabupaten Kota Baru, Kabupaten Tanah Bumbu, dan Kabupaten Tanah Laut',
+      files: exportFiles('peta_3'),
+      density: densityClasses([0, 7.2, 14.4, 21.6, 28.8, 36]),
+      points: pointClasses([0, 30, 92, 197, 378, 1055]),
+      densityLine: { weight: 1.0, dashArray: '2.0,1.0' },
+      kec: { color: 'rgba(108,67,247,1.0)', weight: 1.0, dashArray: '5.0,1.0' },
+      kota: { color: 'rgba(35,35,35,1.0)', weight: 2.0 },
       pointStroke: { stroke: true, color: 'rgba(35,35,35,1.0)', weight: 1 }
     }
   };
@@ -137,12 +130,13 @@
   function kotaStyle(region) {
     return { color: region.kota.color, weight: region.kota.weight, opacity: 1, fill: false, lineCap: 'butt', lineJoin: 'miter' };
   }
-  function pointFill(reviewCount) {
+  function pointFill(reviewCount, region) {
     var v = Number(reviewCount) || 0;
-    for (var i = 0; i < POINT_CLASSES.length; i++) {
-      if (v >= POINT_CLASSES[i].lo && v <= POINT_CLASSES[i].hi) return POINT_CLASSES[i].fill;
+    var classes = region.points;
+    for (var i = 0; i < classes.length; i++) {
+      if (v >= classes[i].lo && v <= classes[i].hi) return classes[i].fill;
     }
-    return POINT_CLASSES[POINT_CLASSES.length - 1].fill;
+    return classes[classes.length - 1].fill;
   }
 
   // Menambahkan lapisan poligon (kepadatan, kecamatan, kota) ke peta
@@ -301,7 +295,7 @@
   }
 
   window.CafeCore = {
-    REGIONS: REGIONS, POINT_CLASSES: POINT_CLASSES, DENSITY_STROKE: DENSITY_STROKE,
+    REGIONS: REGIONS, DENSITY_STROKE: DENSITY_STROKE,
     loadRegion: loadRegion, addBaseLayers: addBaseLayers, pointFill: pointFill,
     parseRupiah: parseRupiah, priceText: priceText, wifiText: wifiText,
     weeklyHours: weeklyHours, is24h: is24h, opensLate: opensLate, opensDaytime: opensDaytime, openNow: openNow,
